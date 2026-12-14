@@ -10,3 +10,5 @@ Storage is device/browser-specific, can be cleared by the browser, and may be un
 
 ## Running the smoke test
 With Node.js and Google Chrome installed, run `npm install --no-save playwright@1.57.0`, `mkdir -p checks`, then `node test-smoke.cjs` from the project directory. The test uses `/usr/bin/google-chrome`; adjust that path if your installation differs. The app itself does not need Node or any dependencies.
+
+The additional edge suite is `node test-edge.cjs`; it checks keyboard focus, 320px layout, graph edge cases, and invalid backups. To run the smoke suite against an already deployed copy, set `APP_URL` to its URL before running the command.

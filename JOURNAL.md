@@ -21,3 +21,11 @@ Follow-up: added the explicit hidden-Delete assertion and reran the suite; it pa
 
 ## v0.3 — keyboard refinement
 Inspected the full-size mobile dialog and desktop and phone layouts. Found that the styled import label was not keyboard-focusable. Replaced it with a real button wired to the file input; smoke test verifies the button is exposed and the suite still passes. Added the missing Delete-hidden assertion to the test. GitHub repository created and initial source committed; Pages source enabled, deployment verification in progress.
+
+## v0.4 — edge cases and deployment verification
+Added a second Chromium test at 320px. It passes: tab focus and Enter activation of Import; no horizontal overflow; zero-hour and tied longest paths; completion of all tasks changes the path to a dash; rejection of cyclic and missing-prerequisite backups without replacing current state; deleting a prerequisite removes its references; no JavaScript page errors. Captured and inspected desktop (1280px), mobile (390px) and mobile dialog; confirmed the earlier Delete button defect is fixed. No screen reader or physical iOS device was tested.
+
+The public GitHub Pages deployment was initially 404 while its build was in progress, then returned 200. Reran the full smoke suite against the live URL in an isolated Chromium context; it passed. Fetched deployed `index.html`, `style.css`, and `app.js` separately and compared bytes against the tested local files: all three matched. No user data was included in the repository or test fixtures.
+
+## Release limitations
+Single device/browser; no account or sync. Clearing browser storage may erase data; export backups. Project data stays in local browser storage, while GitHub serves the application files. Longest path assumes parallel work and uses estimates rather than calendar scheduling; ties show one chain. Diagram is a textual dependency map, not a draggable graph. Chromium automation does not guarantee behavior on all browsers or assistive technology.
