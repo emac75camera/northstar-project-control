@@ -29,3 +29,6 @@ The public GitHub Pages deployment was initially 404 while its build was in prog
 
 ## Release limitations
 Single device/browser; no account or sync. Clearing browser storage may erase data; export backups. Project data stays in local browser storage, while GitHub serves the application files. Longest path assumes parallel work and uses estimates rather than calendar scheduling; ties show one chain. Diagram is a textual dependency map, not a draggable graph. Chromium automation does not guarantee behavior on all browsers or assistive technology.
+
+## v1.0 — reproducibility fix
+Cloned the repository into a clean directory to follow the README's test instructions. The initial `npm install --no-save` failed with EACCES because there was no local package manifest and npm selected a parent prefix in this environment. Added a minimal package manifest and lockfile pinned to Playwright 1.57.0; corrected the README to use `npm ci` and `npm test`. Smoke test creates its output folder itself. Retested from the clean clone after adding the manifest: both test suites passed. App runtime remains dependency-free.
